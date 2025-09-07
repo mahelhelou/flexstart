@@ -35,20 +35,35 @@
 			<div class="col-lg-2 col-md-3 footer-links">
 				<h4>Useful Links</h4>
 				<ul>
-					<li><i class="bi bi-chevron-right"></i> <a href="#">Home</a></li>
-					<li><i class="bi bi-chevron-right"></i> <a href="#">About us</a></li>
-					<li><i class="bi bi-chevron-right"></i> <a href="#">Services</a></li>
-					<li><i class="bi bi-chevron-right"></i> <a href="#">Terms of service</a></li>
+					<li><i class="bi bi-chevron-right"></i> <a href="#hero">Home</a></li>
+					<li><i class="bi bi-chevron-right"></i> <a href="#about">About us</a></li>
+					<li><i class="bi bi-chevron-right"></i> <a href="#services">Services</a></li>
+					<li><i class="bi bi-chevron-right"></i> <a
+							href="<?php echo site_url('/terms-of-service') ?>">Terms
+							of service</a></li>
 				</ul>
 			</div>
 
 			<div class="col-lg-2 col-md-3 footer-links">
 				<h4>Our Services</h4>
 				<ul>
-					<li><i class="bi bi-chevron-right"></i> <a href="#">Web Design</a></li>
-					<li><i class="bi bi-chevron-right"></i> <a href="#">Web Development</a></li>
-					<li><i class="bi bi-chevron-right"></i> <a href="#">Product Management</a></li>
-					<li><i class="bi bi-chevron-right"></i> <a href="#">Marketing</a></li>
+					<?php
+                        $services = new WP_Query([
+                            'post_type'				=> 'service',
+                            'posts_per_page'	=> 4
+                        ]);
+
+							if ($services->have_posts()) : while ($services->have_posts()) : $services->the_post(); ?>
+
+					<li><i class="bi bi-chevron-right"></i> <a
+							href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
+					</li>
+
+					<?php
+							        wp_reset_postdata();
+							endwhile;
+							endif;
+							?>
 				</ul>
 			</div>
 

@@ -333,77 +333,183 @@
 
 			<div class="row gy-4">
 
+				<?php
+                                        $services = new WP_Query([
+                                                'post_type'				=> 'service',
+                                                'posts_per_page'	=> 6
+                                        ]);
+
+
+
+if ($services->have_posts()) : while ($services->have_posts()) : $services->the_post(); ?>
+
 				<div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
 					<div class="service-item item-cyan position-relative">
-						<i class="bi bi-activity icon"></i>
-						<h3>Nesciunt Mete</h3>
-						<p>Provident nihil minus qui consequatur non omnis maiores. Eos accusantium minus dolores iure
-							perferendis tempore et consequatur.</p>
-						<a href="#" class="read-more stretched-link"><span>Read More</span> <i
+						<i
+							class="<?php the_field('icon_class') ?>"></i>
+						<h3><?php the_title(); ?></h3>
+						<p><?php echo wp_strip_all_tags(get_the_content()); ?>
+						</p>
+						<a href="<?php the_permalink(); ?>"
+							class="read-more stretched-link"><span>Read More</span> <i
 								class="bi bi-arrow-right"></i></a>
 					</div>
 				</div><!-- End Service Item -->
 
-				<div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
-					<div class="service-item item-orange position-relative">
-						<i class="bi bi-broadcast icon"></i>
-						<h3>Eosle Commodi</h3>
-						<p>Ut autem aut autem non a. Sint sint sit facilis nam iusto sint. Libero corrupti neque eum hic
-							non ut nesciunt dolorem.</p>
-						<a href="#" class="read-more stretched-link"><span>Read More</span> <i
-								class="bi bi-arrow-right"></i></a>
-					</div>
-				</div><!-- End Service Item -->
-
-				<div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-					<div class="service-item item-teal position-relative">
-						<i class="bi bi-easel icon"></i>
-						<h3>Ledo Markt</h3>
-						<p>Ut excepturi voluptatem nisi sed. Quidem fuga consequatur. Minus ea aut. Vel qui id voluptas
-							adipisci eos earum corrupti.</p>
-						<a href="#" class="read-more stretched-link"><span>Read More</span> <i
-								class="bi bi-arrow-right"></i></a>
-					</div>
-				</div><!-- End Service Item -->
-
-				<div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
-					<div class="service-item item-red position-relative">
-						<i class="bi bi-bounding-box-circles icon"></i>
-						<h3>Asperiores Commodi</h3>
-						<p>Non et temporibus minus omnis sed dolor esse consequatur. Cupiditate sed error ea fuga sit
-							provident adipisci neque.</p>
-						<a href="#" class="read-more stretched-link"><span>Read More</span> <i
-								class="bi bi-arrow-right"></i></a>
-					</div>
-				</div><!-- End Service Item -->
-
-				<div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
-					<div class="service-item item-indigo position-relative">
-						<i class="bi bi-calendar4-week icon"></i>
-						<h3>Velit Doloremque.</h3>
-						<p>Cumque et suscipit saepe. Est maiores autem enim facilis ut aut ipsam corporis aut. Sed animi
-							at autem alias eius labore.</p>
-						<a href="#" class="read-more stretched-link"><span>Read More</span> <i
-								class="bi bi-arrow-right"></i></a>
-					</div>
-				</div><!-- End Service Item -->
-
-				<div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
-					<div class="service-item item-pink position-relative">
-						<i class="bi bi-chat-square-text icon"></i>
-						<h3>Dolori Architecto</h3>
-						<p>Hic molestias ea quibusdam eos. Fugiat enim doloremque aut neque non et debitis iure.
-							Corrupti recusandae ducimus enim.</p>
-						<a href="#" class="read-more stretched-link"><span>Read More</span> <i
-								class="bi bi-arrow-right"></i></a>
-					</div>
-				</div><!-- End Service Item -->
-
+				<?php
+                    wp_reset_postdata();
+endwhile;
+endif;
+?>
 			</div>
 
 		</div>
 
 	</section><!-- /Services Section -->
+
+	<!-- Pricing Section -->
+	<section id="pricing" class="pricing section">
+
+		<!-- Section Title -->
+		<div class="container section-title" data-aos="fade-up">
+			<h2>Pricing</h2>
+			<p>Check Our Affordable Pricing<br></p>
+		</div><!-- End Section Title -->
+
+		<div class="container">
+
+			<div class="row gy-4">
+
+				<div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+					<div class="pricing-tem">
+						<h3 style="color: #20c997;">Free Plan</h3>
+						<div class="price"><sup>$</sup>0<span> / mo</span></div>
+						<div class="icon">
+							<i class="bi bi-box" style="color: #20c997;"></i>
+						</div>
+						<ul>
+							<li>Aida dere</li>
+							<li>Nec feugiat nisl</li>
+							<li>Nulla at volutpat dola</li>
+							<li class="na">Pharetra massa</li>
+							<li class="na">Massa ultricies mi</li>
+						</ul>
+						<a href="#" class="btn-buy">Buy Now</a>
+					</div>
+				</div><!-- End Pricing Item -->
+
+				<div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+					<div class="pricing-tem">
+						<span class="featured">Featured</span>
+						<h3 style="color: #0dcaf0;">Starter Plan</h3>
+						<div class="price"><sup>$</sup>19<span> / mo</span></div>
+						<div class="icon">
+							<i class="bi bi-send" style="color: #0dcaf0;"></i>
+						</div>
+						<ul>
+							<li>Aida dere</li>
+							<li>Nec feugiat nisl</li>
+							<li>Nulla at volutpat dola</li>
+							<li>Pharetra massa</li>
+							<li class="na">Massa ultricies mi</li>
+						</ul>
+						<a href="#" class="btn-buy">Buy Now</a>
+					</div>
+				</div><!-- End Pricing Item -->
+
+				<div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+					<div class="pricing-tem">
+						<h3 style="color: #fd7e14;">Business Plan</h3>
+						<div class="price"><sup>$</sup>29<span> / mo</span></div>
+						<div class="icon">
+							<i class="bi bi-airplane" style="color: #fd7e14;"></i>
+						</div>
+						<ul>
+							<li>Aida dere</li>
+							<li>Nec feugiat nisl</li>
+							<li>Nulla at volutpat dola</li>
+							<li>Pharetra massa</li>
+							<li>Massa ultricies mi</li>
+						</ul>
+						<a href="#" class="btn-buy">Buy Now</a>
+					</div>
+				</div><!-- End Pricing Item -->
+
+				<div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="400">
+					<div class="pricing-tem">
+						<h3 style="color: #0d6efd;">Ultimate Plan</h3>
+						<div class="price"><sup>$</sup>49<span> / mo</span></div>
+						<div class="icon">
+							<i class="bi bi-rocket" style="color: #0d6efd;"></i>
+						</div>
+						<ul>
+							<li>Aida dere</li>
+							<li>Nec feugiat nisl</li>
+							<li>Nulla at volutpat dola</li>
+							<li>Pharetra massa</li>
+							<li>Massa ultricies mi</li>
+						</ul>
+						<a href="#" class="btn-buy">Buy Now</a>
+					</div>
+				</div><!-- End Pricing Item -->
+
+			</div><!-- End pricing row -->
+
+		</div>
+
+	</section><!-- /Pricing Section -->
+
+	<!-- Faq Section -->
+	<section id="faq" class="faq section">
+
+		<!-- Section Title -->
+		<div class="container section-title" data-aos="fade-up">
+			<h2>F.A.Q</h2>
+			<p>Frequently Asked Questions</p>
+		</div><!-- End Section Title -->
+
+		<div class="container">
+
+			<div class="row">
+
+				<?php
+    $faqs = new WP_Query([
+        'post_type'				=> 'faq',
+        'posts_per_page'	=> 8
+    ]);
+
+if ($faqs->have_posts()) :
+    $i = 0;
+    while ($faqs->have_posts()) : $faqs->the_post(); ?>
+
+				<div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+
+					<div class="faq-container">
+
+						<div
+							class="faq-item <?php echo $i === 0 ? 'faq-active' : '' ?>">
+							<h3><?php the_title(); ?></h3>
+							<div class="faq-content">
+								<p><?php echo  wp_strip_all_tags(get_the_content()); ?>
+								</p>
+							</div>
+							<i class="faq-toggle bi bi-chevron-right"></i>
+						</div><!-- End Faq item-->
+					</div>
+				</div><!-- End Faq Column-->
+
+				<?php
+                $i++;
+        wp_reset_postdata();
+    endwhile;
+endif;
+?>
+
+			</div>
+
+		</div>
+
+	</section><!-- /Faq Section -->
 
 
 	<!-- Portfolio Section -->
@@ -429,6 +535,14 @@
 
 				<div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
 
+					<?php
+                        $portfolio = new WP_Query([
+                            'post_type'				=> 'portfolio',
+                            'posts_per_page'	=> 8
+                        ]);
+
+if ($portfolio->have_posts()) : while ($portfolio->have_posts()) : $portfolio->the_post(); ?>
+
 					<div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
 						<div class="portfolio-content h-100">
 							<img src="<?php echo get_template_directory_uri(); ?>/assets/img/portfolio/app-1.jpg"
@@ -439,61 +553,18 @@
 								<a href="<?php echo get_template_directory_uri(); ?>/assets/img/portfolio/app-1.jpg"
 									title="App 1" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i
 										class="bi bi-zoom-in"></i></a>
-								<a href="portfolio-details.html" title="More Details" class="details-link"><i
-										class="bi bi-link-45deg"></i></a>
+								<a href="<?php the_permalink(); ?>"
+									title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
 							</div>
 						</div>
 					</div><!-- End Portfolio Item -->
 
-					<div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
-						<div class="portfolio-content h-100">
-							<img src="<?php echo get_template_directory_uri(); ?>/assets/img/portfolio/product-1.jpg"
-								class="img-fluid" alt="">
-							<div class="portfolio-info">
-								<h4>Product 1</h4>
-								<p>Lorem ipsum, dolor sit amet consectetur</p>
-								<a href="<?php echo get_template_directory_uri(); ?>/assets/img/portfolio/product-1.jpg"
-									title="Product 1" data-gallery="portfolio-gallery-product"
-									class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-								<a href="portfolio-details.html" title="More Details" class="details-link"><i
-										class="bi bi-link-45deg"></i></a>
-							</div>
-						</div>
-					</div><!-- End Portfolio Item -->
-
-					<div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
-						<div class="portfolio-content h-100">
-							<img src="<?php echo get_template_directory_uri(); ?>/assets/img/portfolio/branding-1.jpg"
-								class="img-fluid" alt="">
-							<div class="portfolio-info">
-								<h4>Branding 1</h4>
-								<p>Lorem ipsum, dolor sit amet consectetur</p>
-								<a href="<?php echo get_template_directory_uri(); ?>/assets/img/portfolio/branding-1.jpg"
-									title="Branding 1" data-gallery="portfolio-gallery-branding"
-									class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-								<a href="portfolio-details.html" title="More Details" class="details-link"><i
-										class="bi bi-link-45deg"></i></a>
-							</div>
-						</div>
-					</div><!-- End Portfolio Item -->
-
-					<div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
-						<div class="portfolio-content h-100">
-							<img src="<?php echo get_template_directory_uri(); ?>/assets/img/portfolio/books-1.jpg"
-								class="img-fluid" alt="">
-							<div class="portfolio-info">
-								<h4>Books 1</h4>
-								<p>Lorem ipsum, dolor sit amet consectetur</p>
-								<a href="<?php echo get_template_directory_uri(); ?>/assets/img/portfolio/books-1.jpg"
-									title="Branding 1" data-gallery="portfolio-gallery-book"
-									class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-								<a href="portfolio-details.html" title="More Details" class="details-link"><i
-										class="bi bi-link-45deg"></i></a>
-							</div>
-						</div>
-					</div><!-- End Portfolio Item -->
-
-					<!-- باقي العناصر كرر نفس التعديل أعلاه -->
+					<?php
+    wp_reset_postdata();
+endwhile;
+endif;
+?>
+					?>
 
 				</div><!-- End Portfolio Container -->
 
@@ -504,6 +575,138 @@
 	</section><!-- /Portfolio Section -->
 
 
+	<!-- Testimonials Section -->
+	<section id="testimonials" class="testimonials section">
+
+		<!-- Section Title -->
+		<div class="container section-title" data-aos="fade-up">
+			<h2>Testimonials</h2>
+			<p>What they are saying about us<br></p>
+		</div><!-- End Section Title -->
+
+		<div class="container" data-aos="fade-up" data-aos-delay="100">
+
+			<div class="swiper init-swiper">
+				<script type="application/json" class="swiper-config">
+					{
+						"loop": true,
+						"speed": 600,
+						"autoplay": {
+							"delay": 5000
+						},
+						"slidesPerView": "auto",
+						"pagination": {
+							"el": ".swiper-pagination",
+							"type": "bullets",
+							"clickable": true
+						},
+						"breakpoints": {
+							"320": {
+								"slidesPerView": 1,
+								"spaceBetween": 40
+							},
+							"1200": {
+								"slidesPerView": 3,
+								"spaceBetween": 1
+							}
+						}
+					}
+				</script>
+				<div class="swiper-wrapper">
+
+					<?php
+                        $testimonials = new WP_Query([
+                            'post_type'				=> 'testimonial',
+                            'posts_per_page'	=> -1
+                        ]);
+
+if ($testimonials->have_posts()) : while ($testimonials->have_posts()) : $testimonials->the_post(); ?>
+
+					<div class="swiper-slide">
+						<div class="testimonial-item">
+							<div class="stars">
+								<i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+									class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+									class="bi bi-star-fill"></i>
+							</div>
+							<p><?php echo wp_strip_all_tags(get_the_content()); ?>
+							</p>
+							<div class="profile mt-auto">
+								<img src="<?php echo get_the_post_thumbnail_url(get_the_ID()); ?>"
+									class="testimonial-img" alt="">
+								<h3><?php the_title(); ?></h3>
+								<h4><?php the_field('author_position'); ?>
+								</h4>
+							</div>
+						</div>
+					</div><!-- End testimonial item -->
+
+					<?php
+wp_reset_postdata();
+endwhile;
+endif;
+?>
+
+				</div>
+				<div class="swiper-pagination"></div>
+			</div>
+
+		</div>
+
+	</section><!-- /Testimonials Section -->
+
+	<!-- Team Section -->
+	<section id="team" class="team section">
+
+		<!-- Section Title -->
+		<div class="container section-title" data-aos="fade-up">
+			<h2>Team</h2>
+			<p>Our hard working team</p>
+		</div><!-- End Section Title -->
+
+		<div class="container">
+
+			<div class="row gy-4">
+				<?php
+$team = new WP_Query([
+    'post_type'				=> 'team',
+    'posts_per_page'	=> 4
+]);
+
+if ($team->have_posts()) : while ($team->have_posts()) : $team->the_post(); ?>
+
+				<div class="col-lg-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="100">
+					<div class="team-member">
+						<div class="member-img">
+							<img src="<?php echo get_the_post_thumbnail_url(get_the_ID()); ?>"
+								class="img-fluid" alt="">
+							<div class="social">
+								<a href=""><i class="bi bi-twitter-x"></i></a>
+								<a href=""><i class="bi bi-facebook"></i></a>
+								<a href=""><i class="bi bi-instagram"></i></a>
+								<a href=""><i class="bi bi-linkedin"></i></a>
+							</div>
+						</div>
+						<div class="member-info">
+							<h4><?php the_title(); ?></h4>
+							<span><?php the_field('member_position') ?></span>
+							<p><?php echo wp_strip_all_tags(get_the_content()); ?>
+							</p>
+						</div>
+					</div>
+				</div><!-- End Team Member -->
+
+				<?php
+wp_reset_postdata();
+endwhile;
+endif;
+?>
+
+
+
+			</div>
+
+	</section><!-- /Team Section -->
 
 
 	<!-- Clients Section -->
@@ -552,30 +755,24 @@
 					}
 				</script>
 				<div class="swiper-wrapper align-items-center">
-					<div class="swiper-slide"><img
-							src="<?php echo get_template_directory_uri() . '/assets/img/clients/client-1.png'; ?>"
-							class="img-fluid" alt=""></div>
-					<div class="swiper-slide"><img
-							src="<?php echo get_template_directory_uri() . '/assets/img/clients/client-2.png'; ?>"
-							class="img-fluid" alt=""></div>
-					<div class="swiper-slide"><img
-							src="<?php echo get_template_directory_uri() . '/assets/img/clients/client-3.png'; ?>"
-							class="img-fluid" alt=""></div>
-					<div class="swiper-slide"><img
-							src="<?php echo get_template_directory_uri() . '/assets/img/clients/client-4.png'; ?>"
-							class="img-fluid" alt=""></div>
-					<div class="swiper-slide"><img
-							src="<?php echo get_template_directory_uri() . '/assets/img/clients/client-5.png'; ?>"
-							class="img-fluid" alt=""></div>
-					<div class="swiper-slide"><img
-							src="<?php echo get_template_directory_uri() . '/assets/img/clients/client-6.png'; ?>"
-							class="img-fluid" alt=""></div>
-					<div class="swiper-slide"><img
-							src="<?php echo get_template_directory_uri() . '/assets/img/clients/client-7.png'; ?>"
-							class="img-fluid" alt=""></div>
-					<div class="swiper-slide"><img
-							src="<?php echo get_template_directory_uri() . '/assets/img/clients/client-8.png'; ?>"
-							class="img-fluid" alt=""></div>
+					<?php
+        $partners = new WP_Query([
+            'post_type'				=> 'partner',
+            'posts_per_page'	=> -1
+        ]);
+
+if ($partners->have_posts()) : while ($partners->have_posts()) : $partners->the_post(); ?>
+
+					<div class="swiper-slide">
+						<img src="<?php echo get_the_post_thumbnail_url(get_the_ID(), 'large'); ?>"
+							class="img-fluid" alt="">
+					</div>
+
+					<?php
+        wp_reset_postdata();
+endwhile;
+endif;
+?>
 				</div>
 				<div class="swiper-pagination"></div>
 			</div>
@@ -597,22 +794,34 @@
 
 			<div class="row gy-5">
 
+				<?php $blog_posts = new WP_Query([
+  'post_type' => 'post',
+    'posts_per_page' => 3,
+              ]);
+
+if ($blog_posts->have_posts()) :
+    while ($blog_posts->have_posts()) : $blog_posts->the_post(); ?>
+
 				<div class="col-xl-4 col-md-6">
 					<div class="post-item position-relative h-100" data-aos="fade-up" data-aos-delay="100">
 
 						<div class="post-img position-relative overflow-hidden">
-							<img src="<?php echo get_template_directory_uri() . '/assets/img/blog/blog-1.jpg'; ?>"
+							<img src="<?php echo get_the_post_thumbnail_url(get_the_ID(), 'large'); ?>"
 								class="img-fluid" alt="">
-							<span class="post-date">December 12</span>
+							<span
+								class="post-date"><?php /* echo the post date */  ?></span>
 						</div>
 
 						<div class="post-content d-flex flex-column">
 
-							<h3 class="post-title">Eum ad dolor et. Autem aut fugiat debitis</h3>
+							<h3 class="post-title">
+								<?php the_title(); ?>
+							</h3>
 
 							<div class="meta d-flex align-items-center">
 								<div class="d-flex align-items-center">
-									<i class="bi bi-person"></i> <span class="ps-2">Julia Parker</span>
+									<i class="bi bi-person"></i> <span
+										class="ps-2"><?php /* echo the author*/  ?></span>
 								</div>
 								<span class="px-3 text-black-50">/</span>
 								<div class="d-flex align-items-center">
@@ -622,7 +831,8 @@
 
 							<hr>
 
-							<a href="blog-details.html" class="readmore stretched-link"><span>Read More</span><i
+							<a href="<?php the_permalink(); ?>"
+								class="readmore stretched-link"><span>Read More</span><i
 									class="bi bi-arrow-right"></i></a>
 
 						</div>
@@ -630,71 +840,14 @@
 					</div>
 				</div><!-- End post item -->
 
-				<div class="col-xl-4 col-md-6">
-					<div class="post-item position-relative h-100" data-aos="fade-up" data-aos-delay="200">
+				<?php
+    wp_reset_postdata();
+    endwhile;
+else :
+    echo '<p>No posts found</p>';
+endif;
 
-						<div class="post-img position-relative overflow-hidden">
-							<img src="<?php echo get_template_directory_uri() . '/assets/img/blog/blog-2.jpg'; ?>"
-								class="img-fluid" alt="">
-							<span class="post-date">July 17</span>
-						</div>
-
-						<div class="post-content d-flex flex-column">
-
-							<h3 class="post-title">Et repellendus molestiae qui est sed omnis</h3>
-
-							<div class="meta d-flex align-items-center">
-								<div class="d-flex align-items-center">
-									<i class="bi bi-person"></i> <span class="ps-2">Mario Douglas</span>
-								</div>
-								<span class="px-3 text-black-50">/</span>
-								<div class="d-flex align-items-center">
-									<i class="bi bi-folder2"></i> <span class="ps-2">Sports</span>
-								</div>
-							</div>
-
-							<hr>
-
-							<a href="blog-details.html" class="readmore stretched-link"><span>Read More</span><i
-									class="bi bi-arrow-right"></i></a>
-
-						</div>
-
-					</div>
-				</div><!-- End post item -->
-
-				<div class="col-xl-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-					<div class="post-item position-relative h-100">
-
-						<div class="post-img position-relative overflow-hidden">
-							<img src="<?php echo get_template_directory_uri() . '/assets/img/blog/blog-3.jpg'; ?>"
-								class="img-fluid" alt="">
-							<span class="post-date">September 05</span>
-						</div>
-
-						<div class="post-content d-flex flex-column">
-
-							<h3 class="post-title">Quia assumenda est et veritati tirana ploder</h3>
-
-							<div class="meta d-flex align-items-center">
-								<div class="d-flex align-items-center">
-									<i class="bi bi-person"></i> <span class="ps-2">Lisa Hunter</span>
-								</div>
-								<span class="px-3 text-black-50">/</span>
-								<div class="d-flex align-items-center">
-									<i class="bi bi-folder2"></i> <span class="ps-2">Economics</span>
-								</div>
-							</div>
-
-							<hr>
-
-							<a href="blog-details.html" class="readmore stretched-link"><span>Read More</span><i
-									class="bi bi-arrow-right"></i></a>
-
-						</div>
-
-					</div>
-				</div><!-- End post item -->
+?>
 
 			</div>
 
