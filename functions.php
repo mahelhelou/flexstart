@@ -70,7 +70,7 @@ function flexstart_post_types()
         'singular_name' => __('Portfolio'),
         'view_item'     => __('View Portfolio')
       ],
-      'menu_icon'       => 'dashicons-hammer'
+      'menu_icon'       => 'dashicons-portfolio'
     ]);
 
 
@@ -141,4 +141,17 @@ function flexstart_features()
 {
     add_theme_support('title-tag');
     add_theme_support('post-thumbnails');
+}
+
+add_action('widgets_init', 'flexstart_widgets_init');
+function flexstart_widgets_init()
+{
+    register_sidebar([
+        'name'          => 'Blog Sidebar',
+        'id'            => 'blog-sidebar',
+        'before_widget' => '<div class="widget-item">',
+        'after_widget'  => '</div>',
+        'before_title'  => '<h3 class="widget-title">',
+        'after_title'   => '</h3>',
+    ]);
 }

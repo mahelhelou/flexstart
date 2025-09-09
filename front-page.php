@@ -356,11 +356,8 @@ if ($services->have_posts()) : while ($services->have_posts()) : $services->the_
 					</div>
 				</div><!-- End Service Item -->
 
-				<?php
-                    wp_reset_postdata();
-endwhile;
-endif;
-?>
+				<?php endwhile;
+    wp_reset_postdata(); endif; ?>
 			</div>
 
 		</div>
@@ -500,8 +497,9 @@ if ($faqs->have_posts()) :
 
 				<?php
                 $i++;
-        wp_reset_postdata();
+
     endwhile;
+    wp_reset_postdata();
 endif;
 ?>
 
@@ -560,8 +558,9 @@ if ($portfolio->have_posts()) : while ($portfolio->have_posts()) : $portfolio->t
 					</div><!-- End Portfolio Item -->
 
 					<?php
-    wp_reset_postdata();
+
 endwhile;
+    wp_reset_postdata();
 endif;
 ?>
 					?>
@@ -642,8 +641,9 @@ if ($testimonials->have_posts()) : while ($testimonials->have_posts()) : $testim
 					</div><!-- End testimonial item -->
 
 					<?php
-wp_reset_postdata();
+
 endwhile;
+    wp_reset_postdata();
 endif;
 ?>
 
@@ -697,8 +697,9 @@ if ($team->have_posts()) : while ($team->have_posts()) : $team->the_post(); ?>
 				</div><!-- End Team Member -->
 
 				<?php
-wp_reset_postdata();
+
 endwhile;
+    wp_reset_postdata();
 endif;
 ?>
 
@@ -769,8 +770,9 @@ if ($partners->have_posts()) : while ($partners->have_posts()) : $partners->the_
 					</div>
 
 					<?php
-        wp_reset_postdata();
+
 endwhile;
+    wp_reset_postdata();
 endif;
 ?>
 				</div>
@@ -841,10 +843,12 @@ if ($blog_posts->have_posts()) :
 				</div><!-- End post item -->
 
 				<?php
-    wp_reset_postdata();
+
     endwhile;
+    wp_reset_postdata();
 else :
     echo '<p>No posts found</p>';
+
 endif;
 
 ?>

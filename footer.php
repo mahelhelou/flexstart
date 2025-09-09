@@ -71,10 +71,10 @@
 				<h4>Follow Us</h4>
 				<p>Cras fermentum odio eu feugiat lide par naso tierra videa magna derita valies</p>
 				<div class="social-links d-flex">
-					<a href=""><i class="bi bi-twitter-x"></i></a>
-					<a href=""><i class="bi bi-facebook"></i></a>
+					<a href="https://x.com/mahelhelou"><i class="bi bi-twitter-x"></i></a>
+					<a href="https://facebook.com/mahelhelou"><i class="bi bi-facebook"></i></a>
 					<a href=""><i class="bi bi-instagram"></i></a>
-					<a href=""><i class="bi bi-linkedin"></i></a>
+					<a href="https://linkedin.com/in/mahelhelou"><i class="bi bi-linkedin"></i></a>
 				</div>
 			</div>
 
