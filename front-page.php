@@ -334,7 +334,7 @@
 			<div class="row gy-4">
 
 				<?php
-                                        $services = new WP_Query([
+                $services = new WP_Query([
                                                 'post_type'				=> 'service',
                                                 'posts_per_page'	=> 6
                                         ]);
@@ -541,9 +541,10 @@ endif;
 
 if ($portfolio->have_posts()) : while ($portfolio->have_posts()) : $portfolio->the_post(); ?>
 
-					<div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
+					<div
+						class="col-lg-4 col-md-6 portfolio-item isotope-item filter-<?php the_field('portfolio_type') ?>">
 						<div class="portfolio-content h-100">
-							<img src="<?php echo get_template_directory_uri(); ?>/assets/img/portfolio/app-1.jpg"
+							<img src="<?php echo get_the_post_thumbnail_url(get_the_ID()); ?>"
 								class="img-fluid" alt="">
 							<div class="portfolio-info">
 								<h4>App 1</h4>
@@ -916,8 +917,9 @@ endif;
 				</div>
 
 				<div class="col-lg-6">
-					<form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up"
-						data-aos-delay="200">
+					<form
+						action="<?php echo site_url('/thank-you') ?>"
+						method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
 						<div class="row gy-4">
 
 							<div class="col-md-6">

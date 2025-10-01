@@ -7,3 +7,27 @@ Description: A simple WordPress theme converted from the FlexStart HTML template
 Version: 1.0
 Tags: custom-menu, sidebar, bootstrap, responsive
 */
+
+.footer-newsletter .um {
+	margin-top: 1rem;
+}
+.footer-newsletter .um .um-field {
+	margin-bottom: 0.6rem;
+}
+.footer-newsletter .um .um-field input,
+.footer-newsletter .um .um-field textarea {
+	width: 100%;
+	padding: 0.6rem;
+	border-radius: 4px;
+	border: 1px solid #ddd;
+}
+.footer-newsletter .um .um-button {
+	display: inline-block;
+	padding: 0.6rem 1.2rem;
+	background: #007bff;
+	color: #fff;
+	border-radius: 6px;
+	text-decoration: none;
+	cursor: pointer;
+	border: none;
+}
